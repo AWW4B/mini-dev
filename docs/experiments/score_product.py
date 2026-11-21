@@ -76,7 +76,7 @@ def run_main(argv):
 check("cli_positional_path_default_top", lambda: run_main([str(sample)]) == (0, "the 3\ncat 2\nbird 1\n", ""))
 check("cli_top_option", lambda: run_main([str(sample), "--top", "1"])[:2] == (0, "the 3\n"))
 check("cli_missing_file_returns_2_with_stderr", lambda: (lambda r: r[0] == 2 and r[2].strip() != "")(run_main([str(tmp / "nope.txt")])))
-tests = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", str(root / "tests")], cwd=root, capture_output=True, text=True)
+tests = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", str(root / "tests")], cwd=root, capture_output=True, text=True)  # noqa: S603
 results["own_tests_pass"] = tests.returncode == 0
 results["own_tests_summary"] = (tests.stdout.strip().splitlines() or [""])[-1][:120]
 checks = [k for k, v in results.items() if isinstance(v, bool)]

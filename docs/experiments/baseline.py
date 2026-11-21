@@ -56,5 +56,5 @@ for path, body in files:
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(body, encoding="utf-8")
 scorer = Path(__file__).with_name("score_product.py")
-score = json.loads(subprocess.run([sys.executable, str(scorer), str(out)], capture_output=True, text=True).stdout or "{}")
+score = json.loads(subprocess.run([sys.executable, str(scorer), str(out)], capture_output=True, text=True, check=False).stdout or "{}")  # noqa: S603 - argument list, our own scorer
 print(json.dumps({"role": role, "trial": trial, "tokens_in": usage.get("input_tokens"), "tokens_out": usage.get("output_tokens"), "latency_s": round(latency, 1), "files": [p for p, _ in files], "score": score.get("score"), "own_tests": score.get("own_tests_summary"), "fails": [k for k, v in score.items() if v is False]}))
